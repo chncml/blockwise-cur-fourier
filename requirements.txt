@@ -1,0 +1,16 @@
+# ─────────────────────────────────────────────────────────────
+# Core numerical stack
+# ─────────────────────────────────────────────────────────────
+numpy>=1.24          # arrays, SVD, linear algebra (mandatory)
+scipy>=1.10          # pivoted QR, Gauss-Legendre quadrature (mandatory)
+
+# ─────────────────────────────────────────────────────────────
+# Data handling & output
+# ─────────────────────────────────────────────────────────────
+pandas>=2.0          # CSV/XLSX tables, DataFrame aggregation (mandatory)
+openpyxl>=3.1        # XLSX export via pandas (optional; CSV still works)
+
+# ─────────────────────────────────────────────────────────────
+# Plotting
+# ─────────────────────────────────────────────────────────────
+matplotlib>=3.7      # all figures (mandatory for Fig. 6.1–6.8)
