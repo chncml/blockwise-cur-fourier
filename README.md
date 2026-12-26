@@ -34,8 +34,6 @@ experiments (Tables 6.1–6.6, Figures 6.1–6.8).
 - **matplotlib** ≥ 3.7
 - **openpyxl** ≥ 3.1 (optional; enables `.xlsx` output)
 
-Full contents in [Appendix A](#appendix-a-requirementstxt).
-
 ### Steps
 
 ```bash
