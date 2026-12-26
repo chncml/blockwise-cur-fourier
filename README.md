@@ -5,59 +5,51 @@ Deterministic simultaneous row/column frequency-block enrichment
 together with a complete reproducibility package for the Section 6
 experiments (Tables 6.1–6.6, Figures 6.1–6.8).
 
-> **Everything you need is in this file.** The full contents of
-> `requirements.txt`, `.gitignore`, and `LICENSE` are reproduced verbatim
-> in the [Appendices](#appendix-a-requirementstxt) so this README is
-> self-contained.
+
+### File responsibilities at a glance
+
+| File | Entry point | What it does |
+|---|---|---|
+| `proposed_blockwise_CUR.py` | `proposed_blockwise_CUR()` | Core algorithm; also exports `FourierCoefficientOracle`, `truncated_pseudoinverse`, `evaluate_fourier_matrix`, `test_function` |
+| `experiment_utils.py` | — | Shared defaults, baselines (`truncated_svd`, `qr_pivoted_cur`, `adaptive_cross_approximation`), validation metrics (`validation_errors`), I/O (`save_dataframe`) |
+| `generate_figures_6_1_to_6_8.py` | `main()` | Figures 6.1–6.8 with fixed defaults |
+| `generate_figures_6_7_N_sweep.py` | `main()` | Figure 6.7 as a function of truncation order N |
+| `generate_figures_6_7_Q_sweep.py` | `main()` | Figure 6.7 as a function of quadrature order Q |
+| `table_6_1_block_size_sensitivity.py` | `main()` | Block sizes `(b1, b2) ∈ {(1,1), (2,2), (3,3), (4,4), (2,4)}` |
+| `table_6_2_pinv_sensitivity.py` | `main()` | `η_pinv ∈ {1e-14, …, 1e-4}` |
+| `table_6_3_validation_tolerance.py` | `main()` | `ε_val ∈ {1e-3, 1e-4, 1e-5, 1e-6}` |
+| `table_6_4_method_comparison.py` | `run_table_6_4()` | Five methods on four functions |
+| `table_6_5_efficiency.py` | `run_table_6_5()` | Timing, coefficient counts, storage savings |
+| `table_6_6_error_components.py` | `run_table_6_6()` | Error decomposition: truncation / quadrature / CUR / pinv |
+| `run_all_experiments.py` | `main()` | Sequentially runs all of the above |
 
 ---
 
-## Table of contents
+### Requirements
 
-1. [Overview](#1-overview)
-2. [Mathematical background](#2-mathematical-background)
-3. [Algorithm](#3-algorithm)
-4. [Repository layout](#4-repository-layout)
-5. [Installation](#5-installation)
-6. [Quick start](#6-quick-start)
-7. [Running individual experiments](#7-running-individual-experiments)
-8. [Running everything](#8-running-everything)
-9. [Test functions](#9-test-functions)
-10. [Experimental parameters](#10-experimental-parameters)
-11. [Outputs and file naming](#11-outputs-and-file-naming)
-12. [Reproducibility notes](#12-reproducibility-notes)
-13. [Troubleshooting](#13-troubleshooting)
-14. [Citation](#14-citation)
-15. [License](#15-license)
-16. [Appendix A — `requirements.txt`](#appendix-a-requirementstxt)
-17. [Appendix B — `.gitignore`](#appendix-b-gitignore)
-18. [Appendix C — `LICENSE`](#appendix-c-license)
+- **Python** ≥ 3.9 (tested up to 3.12)
+- **numpy** ≥ 1.24
+- **scipy** ≥ 1.10
+- **pandas** ≥ 2.0
+- **matplotlib** ≥ 3.7
+- **openpyxl** ≥ 3.1 (optional; enables `.xlsx` output)
 
----
+Full contents in [Appendix A](#appendix-a-requirementstxt).
 
-## 1. Overview
+### Steps
 
-This repository contains:
+```bash
+# 1. Clone the repository
+git clone https://github.com/<your-username>/blockwise-cur-fourier.git
+cd blockwise-cur-fourier
 
-- A **deterministic blockwise CUR algorithm** that constructs a low-rank
-  approximation of a bivariate periodic Fourier coefficient matrix by
-  simultaneously enriching row and column frequency sets in blocks of
-  size `(b1, b2)`.
-- A **cached quadrature oracle** (`FourierCoefficientOracle`) that
-  evaluates bivariate Fourier coefficients via separable
-  Clenshaw–Curtis quadrature, minimizing the number of scalar integrals
-  actually computed.
-- A **reproducibility package** for all tables and figures in Section 6
-  of the associated paper, including comparison baselines
-  (Truncated SVD, QR-pivoted CUR, ACA), validation metrics, and error
-  component decompositions.
+# 2. Create a virtual environment
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 
-The implementation is pure Python + NumPy/SciPy and requires no
-compilation step.
+# 3. Upgrade pip and install dependencies
+pip install --upgrade pip
+pip install -r requirements.txt
 
----
-
-## 2. Mathematical background
-
-For a bivariate `2π`-periodic function `f : [-π, π]² → ℝ`, the Fourier
-coefficients are
+# 4. Verify
+python -c "import numpy, scipy, pandas, matplotlib; print('OK')"
